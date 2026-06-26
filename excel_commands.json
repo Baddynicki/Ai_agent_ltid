@@ -661,7 +661,7 @@
     "params": { "start_row": "{start_row}", "end_row": "{end_row}" }
   },
   "REMOVE_DUPLICATES": {
-    "keywords": ["remove duplicates", "delete duplicates", "unique values", "no duplicates", "clean data"],
+    "keywords": ["remove duplicates", "remove duplicated", "delete duplicates", "delete duplicated", "unique values", "no duplicates", "clean data"],
     "action": "remove_duplicates",
     "params": { "range": "{range}" }
   },

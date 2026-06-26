@@ -401,10 +401,38 @@ class WordExecutor:
             logger.warning(f"Image not found: {path}")
 
     def _do_insert_hyperlink(self, p):
-        para     = self.doc.add_paragraph()
-        run      = para.add_run(p.get("text", p.get("url", "")))
-        run.font.color.rgb = _wd_color("0070C0")
-        run.underline      = True
+        from docx.oxml import OxmlElement
+        from docx.oxml.ns import qn
+        from docx.opc.constants import RELATIONSHIP_TYPE as RT
+
+        url = p.get("url", "")
+        text = p.get("text") or url
+        para = self.doc.add_paragraph()
+        if not url:
+            para.add_run(text)
+            return
+
+        rel_id = self.doc.part.relate_to(url, RT.HYPERLINK, is_external=True)
+        hyperlink = OxmlElement("w:hyperlink")
+        hyperlink.set(qn("r:id"), rel_id)
+
+        run = OxmlElement("w:r")
+        run_props = OxmlElement("w:rPr")
+
+        color = OxmlElement("w:color")
+        color.set(qn("w:val"), "0070C0")
+        run_props.append(color)
+
+        underline = OxmlElement("w:u")
+        underline.set(qn("w:val"), "single")
+        run_props.append(underline)
+
+        text_node = OxmlElement("w:t")
+        text_node.text = text
+        run.append(run_props)
+        run.append(text_node)
+        hyperlink.append(run)
+        para._p.append(hyperlink)
 
     def _do_insert_horizontal_line(self, p):
         from docx.oxml.ns import qn

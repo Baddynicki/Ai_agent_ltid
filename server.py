@@ -123,6 +123,21 @@ def _safe_speak(text):
         pass
 
 
+def _format_read_outputs(outputs):
+    parts = []
+    for item in outputs or []:
+        if not isinstance(item, dict):
+            continue
+        cell = item.get("cell") or ""
+        value = item.get("value")
+        if value is None or value == "":
+            value_text = "(blank)"
+        else:
+            value_text = str(value)
+        parts.append(f"{cell} = {value_text}".strip())
+    return " | ".join(parts)
+
+
 def _extract_office_agent_command(raw_text):
     text = (raw_text or "").strip()
     match = re.match(r"^agent\s*:\s*(excel|word|powerpoint|ppt)\s*:\s*(.+)$", text, re.IGNORECASE)
@@ -134,6 +149,20 @@ def _extract_office_agent_command(raw_text):
 
 
 def _resolve_actions(app_name, command_text):
+    def _should_bypass_excel_cache(text):
+        if app_name != "excel":
+            return False
+        low = (text or "").lower()
+        if "open workbook" in low and any(word in low for word in ("fill", "populate", "rename", "move", "set active", "unprotect", "protect")):
+            return True
+        if re.search(r"\b(?:put|write|enter|type)\s+=.+?\s+(?:in|at)\s+[A-Z]{1,3}\d{1,7}\b", text, re.IGNORECASE):
+            return True
+        if "calculate" in low and any(word in low for word in ("average", "total", "sum", "count", "lookup", "index match", "if error")):
+            return True
+        if any(word in low for word in ("average of", "total of", "sum of", "count of", "calculate average", "calculate total", "calculate sum", "calculate count")):
+            return True
+        return False
+
     def _estimate_subcommands(text):
         protected = re.sub(
             r"(\d+\s*(?:col|cols|column|columns)\s+)and(\s*\d+\s*(?:row|rows))",
@@ -170,6 +199,8 @@ def _resolve_actions(app_name, command_text):
                 checks.append("set_number_format" in names)
             if "formula" in low or "sum" in low:
                 checks.append("write_formula" in names)
+            if any(word in low for word in ("fill", "populate")) and "values" in low:
+                checks.append("write_range" in names)
             if "rename" in low and "sheet" in low:
                 checks.append("rename_sheet" in names)
             if "insert row" in low:
@@ -185,18 +216,20 @@ def _resolve_actions(app_name, command_text):
 
         return all(checks) if checks else True
 
-    cache_key, cached_actions, cache_score = command_map.get_cached_actions(app_name, command_text)
-    # Use cache only for exact matches; fuzzy cache reuse can apply stale actions
-    # to similar-but-different commands.
-    if cached_actions and cache_score == 100:
-        cached_count = len([a for a in cached_actions if isinstance(a, dict) and a.get("action")])
-        clause_count = _estimate_subcommands(command_text)
-        if cached_count >= clause_count and _actions_cover_command_intents(app_name, command_text, cached_actions):
-            logging.info(f"Office cache hit [{app_name}] score={cache_score}: {command_text}")
-            return cache_key or command_text, cached_actions, "command-cache"
-        logging.info(
-            f"Ignoring stale cache for [{app_name}] command (cached={cached_count}, clauses={clause_count}): {command_text}"
-        )
+    cache_key, cached_actions, cache_score = (None, None, 0)
+    if not _should_bypass_excel_cache(command_text):
+        cache_key, cached_actions, cache_score = command_map.get_cached_actions(app_name, command_text)
+        # Use cache only for exact matches; fuzzy cache reuse can apply stale actions
+        # to similar-but-different commands.
+        if cached_actions and cache_score == 100:
+            cached_count = len([a for a in cached_actions if isinstance(a, dict) and a.get("action")])
+            clause_count = _estimate_subcommands(command_text)
+            if cached_count >= clause_count and _actions_cover_command_intents(app_name, command_text, cached_actions):
+                logging.info(f"Office cache hit [{app_name}] score={cache_score}: {command_text}")
+                return cache_key or command_text, cached_actions, "command-cache"
+            logging.info(
+                f"Ignoring stale cache for [{app_name}] command (cached={cached_count}, clauses={clause_count}): {command_text}"
+            )
 
     actions = parse_command(app_name, command_text)
     if actions:
@@ -307,6 +340,26 @@ def _action_names(actions):
     }
 
 
+def _open_action_file_path(app_name, actions):
+    open_action = {
+        "excel": "open_workbook",
+        "word": "open_document",
+        "powerpoint": "open_presentation",
+        "ppt": "open_presentation",
+    }.get(app_name)
+    if not open_action:
+        return ""
+    for action in actions or []:
+        if not isinstance(action, dict):
+            continue
+        if str(action.get("action", "")).strip().lower() != open_action:
+            continue
+        path = str(action.get("path", "")).strip()
+        if path:
+            return os.path.abspath(path)
+    return ""
+
+
 def _is_fresh_file_intent(app_name, command_text, actions):
     action_names = _action_names(actions)
     create_actions = {
@@ -365,6 +418,10 @@ def _resolve_output_file_path(app_name, command_text, actions, file_path):
     explicit = (file_path or "").strip()
     if explicit:
         return os.path.abspath(explicit)
+
+    opened = _open_action_file_path(app_name, actions)
+    if opened:
+        return opened
 
     named = _extract_named_file_path(command_text, app_name)
     if named:
@@ -537,6 +594,7 @@ def _run_office_actions(app_name, actions, file_path=None, command_text=""):
     output_path = os.path.abspath(output_path)
     executed = []
     failures = []
+    outputs = []
     opened = False
     persisted = False
     dependency_error = _office_dependency_error(app_name)
@@ -561,23 +619,36 @@ def _run_office_actions(app_name, actions, file_path=None, command_text=""):
 
     if app_name == "excel":
         from openpyxl import Workbook, load_workbook
-        wb = load_workbook(output_path) if os.path.exists(output_path) else Workbook()
+        try:
+            wb = load_workbook(output_path) if os.path.exists(output_path) else Workbook()
+        except Exception as e:
+            logging.warning(f"Excel workbook at {output_path} could not be loaded; starting fresh: {e}")
+            wb = Workbook()
         ws = wb.active
         setattr(wb, "_path", output_path)
         executor = ExcelExecutor(wb, ws)
         for action in actions:
-            ok = bool(executor.run(action))
             action_name = action.get("action", "unknown")
+            ok = bool(executor.run(action))
             if ok: executed.append(action_name)
             else: failures.append(f"{action_name} failed")
+            if action_name == "read_cell":
+                outputs.append({
+                    "cell": action.get("cell", ""),
+                    "value": getattr(executor, "last_read_value", None),
+                })
         final_wb = getattr(executor, "wb", wb)
         setattr(final_wb, "_path", output_path)
         if should_save:
             try:
+                if hasattr(executor, "_rehydrate_image_refs"):
+                    executor._rehydrate_image_refs()
                 final_wb.save(output_path)
                 persisted = True
             except PermissionError:
                 fallback_path = _next_available_path(output_path)
+                if hasattr(executor, "_rehydrate_image_refs"):
+                    executor._rehydrate_image_refs()
                 final_wb.save(fallback_path)
                 output_path = fallback_path
                 persisted = True
@@ -640,6 +711,7 @@ def _run_office_actions(app_name, actions, file_path=None, command_text=""):
         "total": len(actions),
         "executed": executed,
         "failures": failures,
+        "outputs": outputs,
         "output_path": output_path,
         "persisted": persisted,
         "opened": opened,
@@ -741,18 +813,28 @@ def execute():
             if summary.get("dependency_error"):
                 return jsonify(status="fail", message=summary["dependency_error"])
             if summary["failures"]:
+                readouts = _format_read_outputs(summary.get("outputs"))
+                msg = f"✅ {summary['ok_count']}/{summary['total']} done | ❌ {' | '.join(summary['failures'])}"
+                if readouts:
+                    msg += f" | 📖 {readouts}"
                 return jsonify(
                     status="fail",
-                    message=f"✅ {summary['ok_count']}/{summary['total']} done | ❌ {' | '.join(summary['failures'])}",
+                    message=msg,
                     output_file=summary["output_path"],
+                    read_values=summary.get("outputs", []),
                 )
+            readouts = _format_read_outputs(summary.get("outputs"))
+            msg = f"✅ Executed {summary['ok_count']} actions. Output: {summary['output_path']}"
+            if readouts:
+                msg += f" | 📖 {readouts}"
             return jsonify(
                 status="success",
-                message=f"✅ Executed {summary['ok_count']} actions. Output: {summary['output_path']}",
+                message=msg,
                 output_file=summary["output_path"],
                 persisted=summary.get("persisted", False),
                 opened=summary.get("opened", False),
                 app=office_app,
+                read_values=summary.get("outputs", []),
             )
 
         app_name = system_core.normalize_app_name(cmd)
@@ -828,20 +910,28 @@ def _office_execute_impl(data):
         )
     if summary["failures"] and cache_key:
         command_map.remove_action(app_name, cache_key)
+        readouts = _format_read_outputs(summary.get("outputs"))
+        msg = f"✅ {summary['ok_count']}/{summary['total']} done | ❌ {' | '.join(summary['failures'])}"
+        if readouts:
+            msg += f" | 📖 {readouts}"
         return jsonify(
             status="fail",
-            message=f"✅ {summary['ok_count']}/{summary['total']} done | ❌ {' | '.join(summary['failures'])}",
+            message=msg,
             source=source,
             output_file=summary["output_path"]
         )
 
+    readouts = _format_read_outputs(summary.get("outputs"))
+    msg = (
+        f"✅ Executed {summary['ok_count']} actions. Output: {summary['output_path']}"
+        if summary.get("persisted")
+        else f"✅ Executed {summary['ok_count']} actions (not saved). Add an explicit save command to write a file."
+    )
+    if readouts:
+        msg += f" | 📖 {readouts}"
     return jsonify(
         status="success",
-        message=(
-            f"✅ Executed {summary['ok_count']} actions. Output: {summary['output_path']}"
-            if summary.get("persisted")
-            else f"✅ Executed {summary['ok_count']} actions (not saved). Add an explicit save command to write a file."
-        ),
+        message=msg,
         source=source,
         output_file=summary["output_path"],
         persisted=summary.get("persisted", False),

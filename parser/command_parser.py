@@ -49,7 +49,7 @@ def _extract_range(text):
     row_match = re.search(r'\brow\s*(\d+)\b', text.lower())
     if row_match:
         return f"{row_match.group(1)}:{row_match.group(1)}"
-    col_match = re.search(r'\bcolumn\s*([A-Za-z]+)\b', text.lower())
+    col_match = re.search(r'\bcolumn\s+([A-Za-z]{1,3})\b', text.lower())
     if col_match:
         c = col_match.group(1).upper()
         return f"{c}:{c}"
@@ -196,6 +196,32 @@ def _extract_rows_cols(text):
     return rows, cols
 
 
+def _extract_row_span(text):
+    text_lower = (text or "").lower()
+    span = re.search(
+        r'\brows?\s+(\d+)\s*(?:to|through|-|and)\s*(\d+)\b',
+        text_lower,
+    )
+    if span:
+        return int(span.group(1)), int(span.group(2))
+
+    row_refs = re.findall(r'\brows?\s*(\d+)\b', text_lower)
+    if len(row_refs) >= 2:
+        return int(row_refs[0]), int(row_refs[1])
+
+    range_ref = _extract_range(text or "")
+    if range_ref and ":" in range_ref:
+        rows = [int(row) for row in re.findall(r'\d+', range_ref)]
+        if len(rows) >= 2:
+            return rows[0], rows[1]
+
+    numbers = re.findall(r'\b\d+\b', text_lower)
+    if len(numbers) >= 2 and any(word in text_lower for word in ("group row", "group rows", "ungroup row", "ungroup rows")):
+        return int(numbers[-2]), int(numbers[-1])
+
+    return None, None
+
+
 def _normalize_for_match(text):
     text = re.sub(r"[^a-z0-9\s]", " ", (text or "").lower())
     tokens = [t for t in text.split() if t and t not in _STOP_WORDS]
@@ -215,6 +241,18 @@ def _split_sub_commands(raw_command):
     protected = re.sub(
         r"(\d+\s*(?:row|rows)\s+)and(\s*\d+\s*(?:col|cols|column|columns))",
         r"\1__AND__\2",
+        protected,
+        flags=re.IGNORECASE
+    )
+    protected = re.sub(
+        r'(\bfind\s+["\']?[^"\']+["\']?)\s+and\s+(replace(?:\s+it)?\s+with\s+["\']?[^"\']+["\']?)',
+        r"\1 __AND__ \2",
+        protected,
+        flags=re.IGNORECASE
+    )
+    protected = re.sub(
+        r'(\b(?:insert|add|create)?\s*(?:hyperlink|link)\b.+?\burl\s+https?://\S+)\s+and\s+(text\s+.+)$',
+        r"\1 __AND__ \2",
         protected,
         flags=re.IGNORECASE
     )
@@ -259,6 +297,7 @@ def _parse_fill_values(values_text):
     parts = [p.strip() for p in re.split(r"[,\n;]+", text) if p.strip()]
     values = []
     for p in parts:
+        p = p.strip().rstrip(".")
         if re.fullmatch(r"-?\d+", p):
             values.append(int(p))
         elif re.fullmatch(r"-?\d+\.\d+", p):
@@ -291,30 +330,81 @@ def _parse_excel_structured_actions(raw_command):
     if any(p in low for p in ("create workbook", "new workbook", "create a workbook", "create new workbook")):
         actions.append({"action": "create_workbook"})
 
-    rename = re.search(r"rename\s+(?:the\s+)?sheet\s+(?:to|as)\s+['\"]?([^'\"\n]+?)['\"]?(?:,|$|\s+then|\s+and)", text, re.IGNORECASE)
-    if rename:
-        actions.append({"action": "rename_sheet", "new_name": rename.group(1).strip()})
-
-    write_values = re.search(
-        r"write\s+(?:the\s+)?values\s*(\[\[.*?\]\])\s*(?:starting\s+at|at|in)\s*([A-Z]{1,3}\d{1,7})",
+    open_wb = re.search(
+        r"\b(?:open|load|import)\s+(?:the\s+)?(?:workbook|file|excel)\s+['\"]?([^'\"\n]+?\.(?:xlsx|xlsm|xlsb|xltx|xltm))['\"]?(?:\s+and\b|\s+then\b|$)",
         text,
-        re.IGNORECASE | re.DOTALL
+        re.IGNORECASE,
     )
-    if write_values:
-        try:
-            matrix = ast.literal_eval(write_values.group(1))
-            if isinstance(matrix, list):
-                start_cell = write_values.group(2).upper()
-                m = re.match(r"^([A-Z]{1,3})\d{1,7}$", start_cell)
-                if m:
-                    anchor_col = m.group(1)
-                actions.append({
-                    "action": "write_range",
-                    "start_cell": start_cell,
-                    "values": matrix,
-                })
-        except Exception:
-            pass
+    if open_wb:
+        actions.append({"action": "open_workbook", "path": open_wb.group(1).strip()})
+
+    open_fill = re.search(
+        r"\b(?:fill|populate|write|enter)\s+([A-Z]{1,3}\d{1,7})\s+(?:with\s+)?(?:the\s+)?values?\s+(.+?)$",
+        text,
+        re.IGNORECASE,
+    )
+    if open_fill:
+        start_cell = open_fill.group(1).upper()
+        values_text = open_fill.group(2).strip()
+        values_text = re.split(r"\s+(?:and|then|also|after that|next)\s+", values_text, maxsplit=1, flags=re.IGNORECASE)[0].strip()
+        parsed_vals = _parse_fill_values(values_text)
+        if parsed_vals:
+            actions.append({
+                "action": "write_range",
+                "start_cell": start_cell,
+                "values": parsed_vals,
+            })
+
+    inline_formula = re.search(
+        r"\b(?:put|write|enter|type)\s+(=.+?)\s+(?:in|at)\s+([A-Z]{1,3}\d{1,7})\b",
+        text,
+        re.IGNORECASE,
+    )
+    if inline_formula:
+        formula = inline_formula.group(1).strip().rstrip(".")
+        cell = inline_formula.group(2).upper()
+        if formula.startswith("="):
+            actions.append({
+                "action": "write_formula",
+                "cell": cell,
+                "formula": formula,
+            })
+
+    set_active = re.search(
+        r"\b(?:set\s+active\s+sheet|switch\s+to\s+sheet|go\s+to\s+sheet|activate\s+sheet|select\s+sheet|navigate\s+to\s+sheet|open\s+sheet)\s*(?:to|as|:)?\s*(?:the\s+)?(?:sheet\s+)?['\"]?([^'\"\n,]+?)['\"]?(?:\s+with\b|\s+and\b|\s+then\b|\s+of\b|\s+in\b|\s+at\b|$)",
+        text,
+        re.IGNORECASE,
+    )
+    if set_active:
+        actions.append({"action": "set_active_sheet", "name": set_active.group(1).strip()})
+
+    rename = re.search(
+        r"\brename\s+(?:the\s+)?(?:sheet\s+)?['\"]?([^'\"\n]+?)['\"]?\s+to\s+['\"]?([^'\"\n]+?)['\"]?(?:\s+and\b|\s+then\b|$)",
+        text,
+        re.IGNORECASE
+    )
+    if rename:
+        old_name = rename.group(1).strip()
+        new_name = rename.group(2).strip()
+        if old_name.lower() == "sheet":
+            old_name = ""
+        actions.append({"action": "rename_sheet", "old_name": old_name, "new_name": new_name})
+
+    move_sheet = re.search(
+        r"\bmove\s+(?:the\s+)?(?:sheet\s+)?['\"]?([^'\"\n]+?)['\"]?\s+to\s+(?:the\s+)?(?:first|1st|beginning|start|last|end|\d+(?:st|nd|rd|th)?(?:\s+position)?)\b",
+        text,
+        re.IGNORECASE,
+    )
+    if move_sheet:
+        pos_text = move_sheet.group(0).lower()
+        if any(word in pos_text for word in ("first", "1st", "beginning", "start")):
+            position = 1
+        elif any(word in pos_text for word in ("last", "end")):
+            position = 9999
+        else:
+            m = re.search(r"\b(\d+)", pos_text)
+            position = int(m.group(1)) if m else 1
+        actions.append({"action": "move_sheet", "name": move_sheet.group(1).strip(), "position": position})
 
     insert_row = re.search(r"insert\s+(?:a\s+)?row\s+(?:at\s+)?(?:index|row)?\s*(\d+)", text, re.IGNORECASE)
     if insert_row:
@@ -606,7 +696,7 @@ def _extract_sort_order(text):
 
 def _extract_orientation(text):
     text_lower = text.lower()
-    if "landscape" in text_lower:
+    if any(word in text_lower for word in ("landscape", "horizontal")):
         return "landscape"
     return "portrait"
 
@@ -625,9 +715,20 @@ def _extract_spacing(text):
 
 
 def _extract_formula(text):
-    match = re.search(r'=\s*([A-Z]+\s*\(.*?\))', text.upper())
+    match = re.search(
+        r'=\s*([A-Z][A-Z0-9_]*\s*\(.*?\)|[A-Z0-9_().,+\-/*^$:]+?)(?:\s+(?:in|at|to|into)\s+[A-Z]{1,3}\d{1,7}|\s*$|\.)',
+        text,
+        re.IGNORECASE,
+    )
     if match:
-        return match.group(0).replace(" ", "")
+        return "=" + match.group(1).replace(" ", "")
+    fallback = re.search(
+        r'=\s*([^\s].*?)(?:\s+(?:in|at|to|into|show|display|then|and)\b|\s*$|\.)',
+        text,
+        re.IGNORECASE,
+    )
+    if fallback:
+        return "=" + fallback.group(1).strip().replace(" ", "")
     return None
 
 
@@ -710,6 +811,9 @@ def _extract_heading_level(text):
 
 def _extract_delimiter(text):
     text_lower = text.lower()
+    quoted = re.search(r'(?:delimiter|by|using|with)\s+["\'](.+?)["\']', text, re.IGNORECASE)
+    if quoted:
+        return quoted.group(1)
     if "comma" in text_lower:
         return ","
     if "tab" in text_lower:
@@ -720,6 +824,9 @@ def _extract_delimiter(text):
         return "|"
     if "space" in text_lower:
         return " "
+    symbol = re.search(r'(?:delimiter|by|using|with)\s+([,;|/\-])\b?', text, re.IGNORECASE)
+    if symbol:
+        return symbol.group(1)
     return ","
 
 
@@ -730,11 +837,33 @@ def _extract_url(text):
     return None
 
 
-def _extract_find_replace(text):
-    pattern = r'(?:replace|change)\s+["\']?(.+?)["\']?\s+(?:with|to)\s+["\']?(.+?)["\']?$'
-    match = re.search(pattern, text.lower())
+def _extract_hyperlink_text(text):
+    match = re.search(
+        r'\b(?:and\s+)?(?:display\s+)?text\s+(?:as\s+)?["\']?(.+?)["\']?$',
+        text,
+        flags=re.IGNORECASE,
+    )
     if match:
-        return match.group(1).strip(), match.group(2).strip()
+        return match.group(1).strip()
+    match = re.search(
+        r'\b(?:named|called|label(?:ed)?|showing)\s+["\']?(.+?)["\']?(?:\s+(?:with|to|for)\s+url\b|$)',
+        text,
+        flags=re.IGNORECASE,
+    )
+    if match:
+        return match.group(1).strip()
+    return None
+
+
+def _extract_find_replace(text):
+    patterns = [
+        r'\bfind\s+["\']?(.+?)["\']?\s+and\s+replace(?:\s+it)?\s+with\s+["\']?(.+?)["\']?$',
+        r'\b(?:replace|change)\s+["\']?(.+?)["\']?\s+(?:with|to)\s+["\']?(.+?)["\']?$',
+    ]
+    for pattern in patterns:
+        match = re.search(pattern, text, flags=re.IGNORECASE)
+        if match:
+            return match.group(1).strip(), match.group(2).strip()
     return None, None
 
 
@@ -755,6 +884,26 @@ def _extract_number_format(text):
     return "General"
 
 
+def _extract_dimension_value(text, keyword, default):
+    text_lower = (text or "").lower()
+    patterns = [
+        rf'\b{keyword}\b(?:\s+(?:of|for|at|to|is|as))?(?:\s+(?:row|column)\s+[A-Za-z0-9]+)?(?:\s*(?:to|=|:))?\s*(\d+(?:\.\d+)?)',
+        rf'\b{keyword}\b.*?\bto\b\s*(\d+(?:\.\d+)?)',
+        rf'\b{keyword}\b.*?(?:=|:)\s*(\d+(?:\.\d+)?)',
+    ]
+    for pattern in patterns:
+        match = re.search(pattern, text_lower, re.IGNORECASE)
+        if match:
+            try:
+                value = float(match.group(1))
+                if value.is_integer():
+                    return int(value)
+                return value
+            except Exception:
+                continue
+    return default
+
+
 # ════════════════════════════════════════════════════════════════
 #  KEYWORD MATCHING
 # ════════════════════════════════════════════════════════════════
@@ -768,7 +917,12 @@ def _score_match(command_text, keywords):
         if not kw_norm:
             continue
 
-        if kw_norm in text_norm:
+        if len(kw_tokens) == 1:
+            if kw_norm in text_tokens:
+                score += 2
+                matched.append(kw)
+                continue
+        elif re.search(rf"(?<!\w){re.escape(kw_norm)}(?!\w)", text_norm):
             score += max(2, len(kw_tokens) * 2)
             matched.append(kw)
             continue
@@ -805,6 +959,23 @@ def _resolve_params(params, command_text, app):
     resolved = {}
     for key, val in params.items():
         if not isinstance(val, str) or not val.startswith("{"):
+            if isinstance(val, str) and "{" in val and "}" in val:
+                template = val
+
+                def _sub(m):
+                    placeholder = m.group(1)
+                    piece = _resolve_params({"_": f"{{{placeholder}}}"}, command_text, app).get("_", "")
+                    if (
+                        placeholder == "formula"
+                        and template != f"{{{placeholder}}}"
+                        and isinstance(piece, str)
+                        and piece.startswith("=")
+                    ):
+                        piece = piece[1:]
+                    return str(piece)
+
+                resolved[key] = re.sub(r"\{([^{}]+)\}", _sub, template)
+                continue
             resolved[key] = val
             continue
 
@@ -814,8 +985,11 @@ def _resolve_params(params, command_text, app):
             resolved[key] = _extract_range(command_text) or "A1"
 
         elif placeholder in ("cell", "result_cell", "target_cell", "dest_cell"):
+            target_matches = re.findall(r'\b(?:in|at|to)\s+([A-Z]{1,3}[0-9]{1,7})\b', command_text, re.IGNORECASE)
             cells = re.findall(r'[A-Z]{1,3}[0-9]{1,7}', command_text.upper())
-            if placeholder == "result_cell" and len(cells) >= 1:
+            if target_matches:
+                resolved[key] = target_matches[-1].upper()
+            elif placeholder in ("result_cell", "dest_cell") and len(cells) >= 1:
                 resolved[key] = cells[-1]
             elif cells:
                 resolved[key] = cells[0]
@@ -830,7 +1004,10 @@ def _resolve_params(params, command_text, app):
             resolved[key] = _extract_text_value(command_text) or _extract_number(command_text) or ""
 
         elif placeholder == "text":
-            resolved[key] = _extract_text_value(command_text) or ""
+            if app in ("excel", "word", "powerpoint") and "link" in command_text.lower():
+                resolved[key] = _extract_hyperlink_text(command_text) or _extract_text_value(command_text) or ""
+            else:
+                resolved[key] = _extract_text_value(command_text) or ""
 
         elif placeholder == "size":
             resolved[key] = _extract_font_size(command_text) or 12
@@ -861,8 +1038,22 @@ def _resolve_params(params, command_text, app):
             resolved[key] = int(m.group(1)) if m else 1
 
         elif placeholder == "column":
-            m = re.search(r'column\s*([A-Za-z]+)', command_text.lower())
-            resolved[key] = m.group(1).upper() if m else "A"
+            text_lower = command_text.lower()
+            before_after = re.search(r'\b(before|after)\s+([A-Za-z]{1,3})\b', text_lower)
+            if before_after:
+                side = before_after.group(1)
+                col = before_after.group(2).upper()
+                if side == "after":
+                    resolved[key] = _index_to_column(_column_to_index(col) + 1)
+                else:
+                    resolved[key] = col
+            else:
+                m = re.search(r'\bcolumn\s+([A-Za-z]{1,3})\b', text_lower)
+                if m:
+                    resolved[key] = m.group(1).upper()
+                else:
+                    letters = re.findall(r'\b([A-Za-z]{1,3})\b', text_lower)
+                    resolved[key] = letters[-1].upper() if letters else "A"
 
         elif placeholder == "slide_index":
             idx = _extract_slide_index(command_text)
@@ -933,7 +1124,7 @@ def _resolve_params(params, command_text, app):
             resolved[key] = _extract_heading_level(command_text) or _extract_level(command_text)
 
         elif placeholder == "zoom_level":
-            m = re.search(r'(\d+)\s*%', command_text)
+            m = re.search(r'\b(\d{1,3})\s*%?\b', command_text)
             resolved[key] = int(m.group(1)) if m else 100
 
         elif placeholder == "password":
@@ -941,15 +1132,32 @@ def _resolve_params(params, command_text, app):
             resolved[key] = m.group(1) if m else ""
 
         elif placeholder == "sheet_name":
-            m = re.search(r'(?:sheet|tab)\s+["\']?([^\s"\']+)["\']?', command_text.lower())
-            resolved[key] = m.group(1) if m else "Sheet1"
+            patterns = [
+                r'\b(?:set\s+active\s+sheet|switch\s+to\s+sheet|go\s+to\s+sheet|activate\s+sheet|select\s+sheet|navigate\s+to\s+sheet|open\s+sheet)\s*(?:to|as|:)?\s*(?:the\s+)?(?:sheet\s+)?["\']?([^"\',\n]+?)["\']?(?=\s*(?:$|and|then|also|after that|next|\bwith\b|\bfrom\b|\bof\b|\bin\b|\bat\b))',
+                r'\b(?:sheet|tab)\s+["\']?([^"\']+?)["\']?(?=\s*(?:to|as|with|at|in|on|$))',
+            ]
+            value = None
+            for pattern in patterns:
+                m = re.search(pattern, command_text, re.IGNORECASE)
+                if m:
+                    value = m.group(1).strip()
+                    break
+            if value:
+                resolved[key] = value
+            else:
+                cells = re.findall(r'[A-Z]{1,3}[0-9]{1,7}', command_text.upper())
+                resolved[key] = cells[-1] if cells else "Sheet1"
 
         elif placeholder == "old_name":
-            m = re.search(r'rename\s+["\']?([^\s"\']+)["\']?\s+to', command_text.lower())
-            resolved[key] = m.group(1) if m else ""
+            m = re.search(r'\brename\s+(?:the\s+)?(?:sheet\s+)?["\']?([^"\',\n]+?)["\']?\s+to\b', command_text, re.IGNORECASE)
+            if m:
+                old_name = m.group(1).strip()
+                resolved[key] = "" if old_name.lower() == "sheet" else old_name
+            else:
+                resolved[key] = ""
 
         elif placeholder == "new_name":
-            m = re.search(r'to\s+["\']?([^\s"\']+)["\']?$', command_text.lower())
+            m = re.search(r'\bto\s+["\']?([^\s"\']+)["\']?\s*$', command_text, re.IGNORECASE)
             resolved[key] = m.group(1) if m else ""
 
         elif placeholder in ("from_index",):
@@ -977,8 +1185,25 @@ def _resolve_params(params, command_text, app):
             resolved[key] = m.group(1) if m else ""
 
         elif placeholder in ("criteria", "condition"):
-            m = re.search(r'(?:where|if|when|equals?|greater|less)\s+(.+?)(?:\s+in\s+|\s*$)', command_text.lower())
-            resolved[key] = m.group(1).strip() if m else ""
+            text_lower = command_text.lower()
+            gt_eq = re.search(r'greater than or equal to\s+([^\s,]+)', text_lower)
+            if gt_eq:
+                resolved[key] = f'">={gt_eq.group(1)}"'
+            else:
+                gt = re.search(r'greater than\s+([^\s,]+)', text_lower)
+                if gt:
+                    resolved[key] = f'">{gt.group(1)}"'
+                else:
+                    lt_eq = re.search(r'less than or equal to\s+([^\s,]+)', text_lower)
+                    if lt_eq:
+                        resolved[key] = f'"<={lt_eq.group(1)}"'
+                    else:
+                        lt = re.search(r'less than\s+([^\s,]+)', text_lower)
+                        if lt:
+                            resolved[key] = f'"<{lt.group(1)}"'
+                        else:
+                            eq = re.search(r'(?:equals?|equal to|is)\s+([^\s,]+)', text_lower)
+                            resolved[key] = f'"{eq.group(1)}"' if eq else ""
 
         elif placeholder == "items":
             resolved[key] = _extract_items(command_text) or ["Item 1", "Item 2"]
@@ -988,12 +1213,10 @@ def _resolve_params(params, command_text, app):
             resolved[key] = m.group(1) if m else "output.pdf"
 
         elif placeholder == "width":
-            m = re.search(r'width\s*[=:]\s*(\d+)', command_text.lower())
-            resolved[key] = int(m.group(1)) if m else 10
+            resolved[key] = _extract_dimension_value(command_text, "width", 10)
 
         elif placeholder == "height":
-            m = re.search(r'height\s*[=:]\s*(\d+)', command_text.lower())
-            resolved[key] = int(m.group(1)) if m else 5
+            resolved[key] = _extract_dimension_value(command_text, "height", 5)
 
         elif placeholder == "angle":
             m = re.search(r'(\d+)\s*(?:degree|deg|°)', command_text.lower())
@@ -1042,8 +1265,14 @@ def _resolve_params(params, command_text, app):
             resolved[key] = float(m.group(1)) if m else 1.0
 
         elif placeholder == "position":
-            m = re.search(r'position\s*[=:]\s*(\d+)', command_text.lower())
-            resolved[key] = int(m.group(1)) if m else 0
+            text_lower = command_text.lower()
+            if any(word in text_lower for word in ("first", "1st", "beginning", "start")):
+                resolved[key] = 1
+            elif any(word in text_lower for word in ("last", "end")):
+                resolved[key] = 9999
+            else:
+                m = re.search(r'position\s*[=:]?\s*(\d+)', text_lower)
+                resolved[key] = int(m.group(1)) if m else 1
 
         elif placeholder in ("decimals", "num_chars"):
             m = re.search(r'(\d+)\s*(?:decimal|digit|char)', command_text.lower())
@@ -1183,11 +1412,11 @@ def _resolve_params(params, command_text, app):
             resolved[key] = int(m.group(1)) if m else 1
 
         elif placeholder in ("start_row", "end_row"):
-            rows = re.findall(r'row\s*(\d+)', command_text.lower())
+            start_row, end_row = _extract_row_span(command_text)
             if placeholder == "start_row":
-                resolved[key] = int(rows[0]) if rows else 1
+                resolved[key] = start_row or 1
             else:
-                resolved[key] = int(rows[1]) if len(rows) > 1 else 5
+                resolved[key] = end_row or 5
 
         elif placeholder == "source_range":
             resolved[key] = _extract_range(command_text) or "A1:Z100"
@@ -1240,7 +1469,7 @@ def parse_command(app, raw_command):
 
     if app == "excel":
         structured_actions = _parse_excel_structured_actions(raw_command)
-        if len(structured_actions) >= 2:
+        if len(structured_actions) >= 2 or any(a.get("action") == "write_formula" for a in structured_actions):
             logger.info(f"Structured excel parse hit ({len(structured_actions)} actions)")
             return structured_actions
 

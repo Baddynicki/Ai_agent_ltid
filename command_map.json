@@ -691,6 +691,1963 @@
         "action": "create_workbook",
         "{}": {}
       }
+    ],
+    "Freeze panes at B2": [
+      {
+        "action": "freeze_panes",
+        "cell": "B2"
+      }
+    ],
+    "unfreeze panes at b2 in excel \"excel_20260515_192732_828.xlsx\"": [
+      {
+        "action": "freeze_panes",
+        "cell": "B2"
+      }
+    ],
+    "open workbook \"C:\\Users\\bhavy\\OneDrive\\Desktop\\data.xlsx\" and sort range B2:B11 ascending": [
+      {
+        "action": "open_workbook",
+        "path": "C:\\Users\\bhavy\\OneDrive\\Desktop\\data.xlsx"
+      },
+      {
+        "action": "sort_range",
+        "range": "B2:B11",
+        "order": "ascending"
+      }
+    ],
+    "create workbook hello and insert values 12, 20, 13, 4, 5, 86, 13 from cell a1": [
+      {
+        "action": "create_workbook"
+      },
+      {
+        "action": "write_cell",
+        "cell": "A1",
+        "value": "12"
+      }
+    ],
+    "open workbook \"C:\\ai_agent\\AI-AGENT\\excel_20260517_192838_313.xlsx\" and sort range A1:A9 ascending": [
+      {
+        "action": "open_workbook",
+        "path": "C:\\ai_agent\\AI-AGENT\\excel_20260517_192838_313.xlsx"
+      },
+      {
+        "action": "sort_range",
+        "range": "A1:A9",
+        "order": "ascending"
+      }
+    ],
+    "open workbook \"C:\\ai_agent\\AI-AGENT\\excel_20260517_192838_313.xlsx\" and set yellow background on range A1:E1": [
+      {
+        "action": "open_workbook",
+        "path": "C:\\ai_agent\\AI-AGENT\\excel_20260517_192838_313.xlsx"
+      },
+      {
+        "action": "write_formula",
+        "cell": "E1",
+        "formula": "=ROUND({cell},{decimals})"
+      }
+    ],
+    "agent: excel: open workbook \"C:\\ai_agent\\AI-AGENT\\excel_20260517_192838_313.xlsx\" and set yellow background on range A1:E1": [
+      {
+        "action": "open_workbook",
+        "path": "C:\\ai_agent\\AI-AGENT\\excel_20260517_192838_313.xlsx"
+      },
+      {
+        "action": "write_formula",
+        "cell": "E1",
+        "formula": "=ROUND({cell},{decimals})"
+      }
+    ],
+    "agent: excel: open workbook \"C:\\ai_agent\\AI-AGENT\\excel_20260517_192838_313.xlsx\"": [
+      {
+        "action": "open_workbook",
+        "path": "C:\\ai_agent\\AI-AGENT\\excel_20260517_192838_313.xlsx"
+      }
+    ],
+    "open workbook \"C:\\ai_agent\\AI-AGENT\\demo_excel.xlsx\" and sort range A1:A9 descending": [
+      {
+        "action": "open_workbook",
+        "path": "C:\\ai_agent\\AI-AGENT\\demo_excel.xlsx"
+      },
+      {
+        "action": "sort_range",
+        "range": "A1:A9",
+        "order": "descending"
+      }
+    ],
+    "pen workbook \"C:\\ai_agent\\AI-AGENT\\excel_demo.xlsx\" and sort range A1:A9 ascending": [
+      {
+        "action": "sort_range",
+        "range": "A1:A9",
+        "order": "ascending"
+      }
+    ],
+    "pen workbook \"C:\\ai_agent\\AI-AGENT\\excel_20260517_192838_313.xlsx\" and sort range A1:A8 ascending": [
+      {
+        "action": "sort_range",
+        "range": "A1:A8",
+        "order": "ascending"
+      }
+    ],
+    "open workbook \"C:\\ai_agent\\AI-AGENT\\excel_demo.xlsx\" and sort range A1:A8 ascending": [
+      {
+        "action": "open_workbook",
+        "path": "C:\\ai_agent\\AI-AGENT\\excel_demo.xlsx"
+      },
+      {
+        "action": "sort_range",
+        "range": "A1:A8",
+        "order": "ascending"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and Apply filter to range A1:F100": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "filter_range",
+        "range": "A1:F100"
+      }
+    ],
+    "open workbook \"C:\\ai_agent\\AI-AGENT\\excel_demo.xlsx\" and sort range A1:A8 descending": [
+      {
+        "action": "open_workbook",
+        "path": "C:\\ai_agent\\AI-AGENT\\excel_demo.xlsx"
+      },
+      {
+        "action": "sort_range",
+        "range": "A1:A8",
+        "order": "descending"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and remove filter": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "remove_filter"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and find \"helo\" and replace it with \"hello\"": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "find_replace",
+        "find_text": "helo",
+        "replace_text": "hello"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and replace \"helo\" with \"hello\"": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "write_cell",
+        "cell": "A1",
+        "value": "helo"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and Add comment to cell C5 saying \"Review this value\"": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "insert_comment",
+        "cell": "C5",
+        "text": "Review this value"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and delete comment from cell c5": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "delete_comment",
+        "cell": "C5"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and Insert hyperlink in cell A1 with url https://example.com and text Example": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "insert_hyperlink",
+        "cell": "A1",
+        "url": "https://example.com",
+        "text": "Example"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and Create a bar chart from range A2:A8": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "insert_chart",
+        "range": "A2:A8",
+        "chart_type": "bar"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and Insert image at cell D4 from \"ocr_snip.png\"": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "insert_image",
+        "cell": "D4",
+        "path": "ocr_snip.png"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and Create pivot table from A1:E100 at G1": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "create_pivot_table",
+        "source_range": "A1:E100",
+        "dest_cell": "A1"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and create pivot table from A1:C5 at G1": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "create_pivot_table",
+        "source_range": "A1:C5",
+        "dest_cell": "G1"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and Group rows 5 to 12": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "group_rows",
+        "start_row": 5,
+        "end_row": 12
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and group rows a1:a5": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "group_rows",
+        "start_row": 1,
+        "end_row": 5
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and Split text in range A1:A20 by comma": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "text_to_columns",
+        "range": "A1:A20",
+        "delimiter": ","
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and Set zoom to 125": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "set_zoom",
+        "level": 125
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\"": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and remove duplicated from range m1:m13": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "remove_duplicates",
+        "range": "M1:M13"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and remove duplicates from range m1:m13": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "remove_duplicates",
+        "range": "M1:M13"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and remove duplicated from range m1:m4": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "remove_duplicates",
+        "range": "M1:M4"
+      }
+    ],
+    "open workbook \"excel_demo\" and group rows 2 to 5": [
+      {
+        "action": "open_workbook",
+        "path": ""
+      },
+      {
+        "action": "group_rows",
+        "start_row": 2,
+        "end_row": 5
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and group rows 2 to 5": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "group_rows",
+        "start_row": 2,
+        "end_row": 5
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and group rows A2 to A5": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "group_rows",
+        "start_row": 1,
+        "end_row": 5
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and group rows 5 to 7": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "group_rows",
+        "start_row": 5,
+        "end_row": 7
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and ungroup rows A2 to A5": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "ungroup_rows",
+        "start_row": 1,
+        "end_row": 5
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and ungroup rows 5 to 7": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "ungroup_rows",
+        "start_row": 5,
+        "end_row": 7
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and split text in cell a1": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "text_to_columns",
+        "range": "A1",
+        "delimiter": ","
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and split text in cell G1 by comma": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "text_to_columns",
+        "range": "G1",
+        "delimiter": ","
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and set zoom to 300": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "set_zoom",
+        "level": 300
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and Set print setup to landscape": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "set_print_setup",
+        "orientation": "landscape"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and Run spell check": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "spell_check"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and Set print area to A1:F40": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "set_print_area",
+        "range": "A1:F40"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and  Split text in range A1:A20 by comma": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "text_to_columns",
+        "range": "A1:A20",
+        "delimiter": ","
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and Split text in cell B1 by comma": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "text_to_columns",
+        "range": "B1",
+        "delimiter": ","
+      }
+    ],
+    "open workbook \"excel_demo.xlxs\"": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlxs"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and sort range A2:A8 descending": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "sort_range",
+        "range": "A2:A8",
+        "order": "descending"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and sort range A2:A8 ascending": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "sort_range",
+        "range": "A2:A8",
+        "order": "ascending"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and Split text in cell O1 by comma": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "text_to_columns",
+        "range": "O1",
+        "delimiter": ","
+      }
+    ],
+    "open workbook \"\u00ebxcel_demo.xlsx\" and clear cell A4": [
+      {
+        "action": "open_workbook",
+        "path": "\u00ebxcel_demo.xlsx"
+      },
+      {
+        "action": "clear_range",
+        "range": "A4"
+      }
+    ],
+    "open workbook \"\u00ebxcel_demo.xlsx\" and clear range A2:A8": [
+      {
+        "action": "open_workbook",
+        "path": "\u00ebxcel_demo.xlsx"
+      },
+      {
+        "action": "clear_range",
+        "range": "A2:A8"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and clear cell A4": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "clear_range",
+        "range": "A4"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and clear range A2:A8": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "clear_range",
+        "range": "A2:A8"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and clear range H2:H5": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "clear_range",
+        "range": "H2:H5"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and strikethrough cell J7": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "set_strikethrough",
+        "range": "J7"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and Add a new sheet named Summary.": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "add_sheet",
+        "name": "named"
+      }
+    ],
+    "open excel": [
+      {
+        "action": "open_workbook",
+        "path": ""
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and add a new sheet \"Helo\"": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "add_sheet",
+        "name": "helo"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and Switch to the Summary sheet.": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "set_active_sheet",
+        "name": "Sheet1"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and switch to named sheet": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "set_active_sheet",
+        "name": "Sheet1"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and switch to \"named\" sheet": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "set_active_sheet",
+        "name": "Sheet1"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and rename sheet \"named\" to dashboard": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "set_active_sheet",
+        "name": "named"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and switch to sheet \"named\"": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "set_active_sheet",
+        "name": "named"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and switch to sheet \"Sheet\"": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "set_active_sheet",
+        "name": "sheet"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and switch to \"Sheet\"": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "set_active_sheet",
+        "name": "Sheet1"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and delete sheet \"Sheet\"": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "delete_sheet",
+        "name": "sheet"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and delete sheet \"named\"": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "delete_sheet",
+        "name": "named"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and delete sheet \"helo\"": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "delete_sheet",
+        "name": "helo"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and add sheet \"Sheet1\"": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "add_sheet",
+        "name": "sheet1"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and rename sheet \"Sheet1\" to \"helo\"": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "set_active_sheet",
+        "name": "sheet1"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and switch to sheet \"Sheet1\"": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "set_active_sheet",
+        "name": "sheet1"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and add sheet \"Sheet2\"": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "add_sheet",
+        "name": "sheet2"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and delete sheet \"Sheet2\"": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "delete_sheet",
+        "name": "sheet2"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and Write John Doe in A1": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "write_cell",
+        "cell": "A1",
+        "value": "john doe"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and Fill A2 with the values 1, 2, 3, 4, 5.": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "write_range",
+        "start_cell": "A2",
+        "values": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and duplicate sheet \"Sheet1\"": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "duplicate_sheet",
+        "name": "sheet1"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and hide sheet \"Sheet2\"": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "hide_sheet",
+        "name": "sheet2"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and hide the sheet \"Sheet1\"": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "hide_sheet",
+        "name": "sheet1"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and unhide sheet \"Sheet1\"": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "unhide_sheet",
+        "name": "sheet1"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and move the sheet \"Sheet1\" to the first position": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "set_active_sheet",
+        "name": "sheet1"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and move the sheet \"Sheet1\" to the last position": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "set_active_sheet",
+        "name": "sheet1"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and protect the current sheet with password 123": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "protect_sheet",
+        "password": "123"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and unprotect the current sheet with password 123": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "unprotect_sheet",
+        "password": "123"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and unprotect sheet \"Sheet1\" with password 123": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "unprotect_sheet",
+        "password": "123"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and protect workbook with password 123": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "protect_workbook",
+        "password": "123"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and what is in cell a1?": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "read_cell",
+        "cell": "A1"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and clear range a1:a2": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "clear_range",
+        "range": "A1:A2"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and clear everything on the current sheet": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "clear_all"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and remove formatting from range a1:a12": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "clear_format",
+        "range": "A1:A12"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and copy range a1:a2": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "copy_range",
+        "range": "A1:A2"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and paste in G1": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "paste_range",
+        "cell": "G1"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and paste into G1": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "paste_range",
+        "cell": "G1"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and paste into G1:g2": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "paste_range",
+        "cell": "G1"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and copy range a1:a12 and paste into G1": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "copy_range",
+        "range": "A1:A12"
+      },
+      {
+        "action": "paste_range",
+        "cell": "G1"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and cut range a1:a2 and paste into h1": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "cut_range",
+        "range": "A1:A2"
+      },
+      {
+        "action": "paste_range",
+        "cell": "H1"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and cut range a2:a5 and paste into j11 Nand undo last action": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "cut_range",
+        "range": "A2:A5"
+      },
+      {
+        "action": "undo"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and cut range a2:a5 and paste into j11 and undo last action": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "cut_range",
+        "range": "A2:A5"
+      },
+      {
+        "action": "paste_range",
+        "cell": "J11"
+      },
+      {
+        "action": "undo"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and cut range a6:a9 and paste into j11": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "cut_range",
+        "range": "A6:A9"
+      },
+      {
+        "action": "paste_range",
+        "cell": "J11"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and Put =SUM(G1:G10) in C2.": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "write_cell",
+        "cell": "G1",
+        "value": "=sum(g1:g10)"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and Put =SUM(G2:G5) in C2.": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "write_cell",
+        "cell": "G2",
+        "value": "=sum(g2:g5)"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and Put \"=SUM(G1:G10)\" in C2.": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "write_cell",
+        "cell": "G1",
+        "value": "=SUM(G1:G10)"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and Put =SUM(G1:G10) in C2": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "write_formula",
+        "cell": "C2",
+        "formula": "=SUM(G1:G10)"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and Calculate the total of B2:B10 in C2.": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "write_formula",
+        "cell": "C2",
+        "formula": "=SUM({range})"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and Calculate the total of G3:G12 in C2.": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "write_formula",
+        "cell": "C2",
+        "formula": "=SUM(G3:G12)"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and Calculate the average of G3:G12 in C2.": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "write_formula",
+        "cell": "C2",
+        "formula": "=AVERAGE(G3:G12)"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and Calculate the total of B2:B10 in D2.": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "write_formula",
+        "cell": "D2",
+        "formula": "=SUM({range})"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and Calculate the average of G3:G12 in D2.": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "write_formula",
+        "cell": "D2",
+        "formula": "=AVERAGE({range})"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\"  and Create a table starting at A15 with 5 rows and 4 columns.": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "create_table",
+        "rows": 5,
+        "cols": 4,
+        "start_cell": "A15"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and Create a table starting at A15 with 5 rows and 4 columns.": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "create_table",
+        "rows": 5,
+        "cols": 4,
+        "start_cell": "A15"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and calculate the average of range g3:g5 in d2": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "write_formula",
+        "cell": "D2",
+        "formula": "=AVERAGE(G3:G5)"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and calculate the average of range g8:g10 in d2": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "write_formula",
+        "cell": "D2",
+        "formula": "=AVERAGE(G8:G10)"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and insert a row at row 5.": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "insert_row",
+        "row": 5
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and insert a row at row 19.": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "insert_row",
+        "row": 19
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and insert a column at column 5.": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "insert_column",
+        "column": "AT"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and Insert a column at C": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "insert_column",
+        "column": "AT"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and insert a column at \"D\"": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "insert_column",
+        "column": "AT"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and insert column at D": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "insert_column",
+        "column": "AT"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and delete row 8": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "delete_row",
+        "row": 8
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and delete row 14": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "delete_row",
+        "row": 14
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and delete column D": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "delete_column",
+        "column": "D"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and hide row 14": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "hide_row",
+        "row": 14
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and unhide row 14": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "unhide_row",
+        "row": 14
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and set row 15 height to 30": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "set_row_height",
+        "row": 15,
+        "height": 5
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and set row 15 height to 100": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "set_row_height",
+        "row": 15,
+        "height": 5
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and set row 15 height to 300": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "set_row_height",
+        "row": 15,
+        "height": 5
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and Set column B width to 25.": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "set_column_width",
+        "column": "B",
+        "width": 10
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and set column B width to 100": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "set_column_width",
+        "column": "B",
+        "width": 10
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and autofit columns A:D": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "autofit_columns",
+        "range": "S:S"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and autofit rows 1:@)": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "autofit_rows",
+        "range": "A1"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and autofit rows 1:20": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "autofit_rows",
+        "range": "A1"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and and set A14:D14 bold": [
+      {
+        "action": "open_workbook",
+        "path": "excel_demo.xlsx"
+      },
+      {
+        "action": "set_bold",
+        "range": "A14:D14",
+        "bold": true
+      }
+    ],
+    "create workbook hello.xlxs": [
+      {
+        "action": "create_workbook"
+      }
+    ],
+    "open workbook \"excel_20260604_145621_368.xlsx\"": [
+      {
+        "action": "open_workbook",
+        "path": "excel_20260604_145621_368.xlsx"
+      }
+    ],
+    "create workbook \"hello.xlsx\"": [
+      {
+        "action": "create_workbook"
+      }
+    ],
+    "open workbook \"hello.xlsx\"": [
+      {
+        "action": "open_workbook",
+        "path": "hello.xlsx"
+      }
+    ],
+    "open workbook \"hello.xlsx\" and fill in range A1:E1 values Apple, Bat, Cat, Doll, Egg": [
+      {
+        "action": "open_workbook",
+        "path": "hello.xlsx"
+      },
+      {
+        "action": "write_cell",
+        "cell": "A1",
+        "value": ""
+      }
+    ],
+    "open workbook \"hello.xlsx\" and fill in range A1 values Apple, Bat, Cat, Doll, Egg": [
+      {
+        "action": "open_workbook",
+        "path": "hello.xlsx"
+      },
+      {
+        "action": "write_cell",
+        "cell": "A1",
+        "value": ""
+      }
+    ],
+    "open workbook \"hello.xlsx\" and fill in range A1:E1 values [\"\\Apple\", \"Bat\", \"Cat\", \"Doll\", \"Egg\"]": [
+      {
+        "action": "open_workbook",
+        "path": "hello.xlsx"
+      },
+      {
+        "action": "write_cell",
+        "cell": "A1",
+        "value": "\\Apple"
+      }
+    ],
+    "open workbook \"hello.xlsx\" and fill in range A1:E1 values 1, 5, 6, 89, 32": [
+      {
+        "action": "open_workbook",
+        "path": "hello.xlsx"
+      },
+      {
+        "action": "write_cell",
+        "cell": "A1",
+        "value": "1"
+      }
+    ],
+    "open workbook \"hello.xlsx\" and fill in A1 values 1, 5, 6, 89, 32": [
+      {
+        "action": "open_workbook",
+        "path": "hello.xlsx"
+      },
+      {
+        "action": "write_cell",
+        "cell": "A1",
+        "value": "1"
+      }
+    ],
+    "open workbook \"hello.xlsx\" and fill A1 with \\values 1, 5, 6, 89, 32": [
+      {
+        "action": "open_workbook",
+        "path": "hello.xlsx"
+      }
+    ],
+    "open workbook \"hello.xlsx\" and fill A1 with values 1, 5, 6, 89, 32": [
+      {
+        "action": "open_workbook",
+        "path": "hello.xlsx"
+      },
+      {
+        "action": "write_range",
+        "start_cell": "A1",
+        "values": [
+          1,
+          5,
+          6,
+          89,
+          32
+        ]
+      }
+    ],
+    "open workbook \"hello.xlsx\" and Create a table starting at A1 with 5 rows and 4 columns.": [
+      {
+        "action": "open_workbook",
+        "path": "hello.xlsx"
+      },
+      {
+        "action": "create_table",
+        "rows": 5,
+        "cols": 4,
+        "start_cell": "A1"
+      }
+    ],
+    "open workbook \"hello.xlsx\"  [3:22:46 PM] open workbook \"hello.xlsx\" and Create a table starting at A1 with 5 rows and 4 columns.": [
+      {
+        "action": "open_workbook",
+        "path": "hello.xlsx"
+      },
+      {
+        "action": "create_table",
+        "rows": 5,
+        "cols": 4,
+        "start_cell": "A1"
+      }
+    ],
+    "open workbook \"hello.xlsx\" and clear current sheet": [
+      {
+        "action": "open_workbook",
+        "path": "hello.xlsx"
+      },
+      {
+        "action": "clear_range",
+        "range": "A1"
+      }
+    ],
+    "open workbook \"hello.xlsx\" and clear everything on the current sheet": [
+      {
+        "action": "open_workbook",
+        "path": "hello.xlsx"
+      },
+      {
+        "action": "clear_all"
+      }
+    ],
+    "open workbook \"hello.xlsx\" and fill B1 with values 34, 23, 76, 90": [
+      {
+        "action": "open_workbook",
+        "path": "hello.xlsx"
+      },
+      {
+        "action": "write_range",
+        "start_cell": "B1",
+        "values": [
+          34,
+          23,
+          76,
+          90
+        ]
+      }
+    ],
+    "open workbook \u201chello.xlsx\u201d and calculate the total of A1:A5 in A7.": [
+      {
+        "action": "open_workbook",
+        "path": ""
+      },
+      {
+        "action": "write_formula",
+        "cell": "A7",
+        "formula": "=SUM(A1:A5)"
+      }
+    ],
+    "open workbook \u201chello.xlsx\u201d and calculate the total of B1:B5 in B7.": [
+      {
+        "action": "open_workbook",
+        "path": ""
+      },
+      {
+        "action": "write_formula",
+        "cell": "B7",
+        "formula": "=SUM(B1:B5)"
+      }
+    ],
+    "open workbook \u201chello.xlsx\u201d and calculate the average of A1:A5 in A8 .": [
+      {
+        "action": "open_workbook",
+        "path": ""
+      },
+      {
+        "action": "write_formula",
+        "cell": "A8",
+        "formula": "=AVERAGE(A1:A5)"
+      }
+    ],
+    "open workbook \u201chello.xlsx\u201d and calculate the average of B1:B5 in B8.": [
+      {
+        "action": "open_workbook",
+        "path": ""
+      },
+      {
+        "action": "write_formula",
+        "cell": "B8",
+        "formula": "=AVERAGE(B1:B5)"
+      }
+    ],
+    "open workbook \u201chello.xlsx\u201d and insert column at A": [
+      {
+        "action": "open_workbook",
+        "path": ""
+      },
+      {
+        "action": "insert_column",
+        "column": "AT"
+      }
+    ],
+    "open workbook \u201chello.xlsx\u201d and insert a column at A": [
+      {
+        "action": "open_workbook",
+        "path": ""
+      },
+      {
+        "action": "insert_column",
+        "column": "AT"
+      }
+    ],
+    "open workbook \u201chello.xlsx\u201d and insert a row at 1": [
+      {
+        "action": "open_workbook",
+        "path": ""
+      },
+      {
+        "action": "insert_row",
+        "row": 1
+      }
+    ],
+    "open workbook \u201chello.xlsx\u201d and write Roll_Numbers in A1": [
+      {
+        "action": "open_workbook",
+        "path": ""
+      },
+      {
+        "action": "write_cell",
+        "cell": "A1",
+        "value": "roll_numbers"
+      }
+    ],
+    "open workbook \u201chello.xlsx\u201d and write English_Marks in A1": [
+      {
+        "action": "open_workbook",
+        "path": ""
+      },
+      {
+        "action": "write_cell",
+        "cell": "A1",
+        "value": "english_marks"
+      }
+    ],
+    "open workbook \u201chello.xlsx\u201d and write Science_Marks in B1": [
+      {
+        "action": "open_workbook",
+        "path": ""
+      },
+      {
+        "action": "write_cell",
+        "cell": "B1",
+        "value": "science_marks"
+      }
+    ],
+    "open workbook \u201chello.xlsx\u201d and autofit row 1": [
+      {
+        "action": "open_workbook",
+        "path": ""
+      },
+      {
+        "action": "autofit_columns",
+        "range": "1:1"
+      }
+    ],
+    "open workbook \u201chello.xlsx\u201d and autofit rows 1:2": [
+      {
+        "action": "open_workbook",
+        "path": ""
+      },
+      {
+        "action": "autofit_rows",
+        "range": "A1"
+      }
+    ],
+    "open workbook \u201chello.xlsx\u201d and autofit column A": [
+      {
+        "action": "open_workbook",
+        "path": ""
+      },
+      {
+        "action": "autofit_columns",
+        "range": "A:A"
+      }
+    ],
+    "open workbook \u201chello.xlsx\u201d and autofit column A:B": [
+      {
+        "action": "open_workbook",
+        "path": ""
+      },
+      {
+        "action": "autofit_columns",
+        "range": "A:A"
+      }
+    ],
+    "open workbook \u201chello.xlsx\u201d and Set row 2 height to 30.": [
+      {
+        "action": "open_workbook",
+        "path": ""
+      },
+      {
+        "action": "set_row_height",
+        "row": 2,
+        "height": 30
+      }
+    ],
+    "open workbook \u201chello.xlsx\u201d and set column A width to 20": [
+      {
+        "action": "open_workbook",
+        "path": ""
+      },
+      {
+        "action": "set_column_width",
+        "column": "A",
+        "width": 20
+      }
+    ],
+    "open workbook \u201chello.xlsx\u201d and make A1:B1 bold": [
+      {
+        "action": "open_workbook",
+        "path": ""
+      },
+      {
+        "action": "set_bold",
+        "range": "A1:B1",
+        "bold": true
+      }
+    ],
+    "open workbook \u201chello.xlsx\u201d": [
+      {
+        "action": "open_workbook",
+        "path": ""
+      }
+    ],
+    "open workbook \u201chello.xlsx\u201d and make A1 bold": [
+      {
+        "action": "open_workbook",
+        "path": ""
+      },
+      {
+        "action": "set_bold",
+        "range": "A1",
+        "bold": true
+      }
+    ],
+    "open workbook \u201chello.xlsx\u201d and make A1:B1 italic": [
+      {
+        "action": "open_workbook",
+        "path": ""
+      },
+      {
+        "action": "set_italic",
+        "range": "A1:B1",
+        "italic": true
+      }
+    ],
+    "open workbook \u201chello.xlsx\u201d and Create a named range called SalesData for A1:D20.": [
+      {
+        "action": "open_workbook",
+        "path": ""
+      },
+      {
+        "action": "create_named_range",
+        "range": "A1:D20",
+        "name": "{range_name}"
+      }
+    ],
+    "open workbook \"hello.xlsx\" and create a table starting at A1 with 5 rows and 2 columns.": [
+      {
+        "action": "open_workbook",
+        "path": "hello.xlsx"
+      },
+      {
+        "action": "create_table",
+        "rows": 5,
+        "cols": 2,
+        "start_cell": "A1"
+      }
+    ],
+    "open workbook \"hello.xlsx\" and create a table starting at A1 with 6 rows and 4 columns.": [
+      {
+        "action": "open_workbook",
+        "path": "hello.xlsx"
+      },
+      {
+        "action": "create_table",
+        "rows": 6,
+        "cols": 4,
+        "start_cell": "A1"
+      }
+    ],
+    "open workbook \"hello.xlsx\" and create a table starting at A1 with 6 rows and 2 columns.": [
+      {
+        "action": "open_workbook",
+        "path": "hello.xlsx"
+      },
+      {
+        "action": "create_table",
+        "rows": 6,
+        "cols": 2,
+        "start_cell": "A1"
+      }
+    ],
+    "open workbook \u201chello.xlsx\u201d and insert a row at 8": [
+      {
+        "action": "open_workbook",
+        "path": ""
+      },
+      {
+        "action": "insert_row",
+        "row": 1
+      }
+    ],
+    "open workbook \"hello.xlsx\" and fill B1 with values 34, 23, 76, 90, 62": [
+      {
+        "action": "open_workbook",
+        "path": "hello.xlsx"
+      },
+      {
+        "action": "write_range",
+        "start_cell": "B1",
+        "values": [
+          34,
+          23,
+          76,
+          90,
+          62
+        ]
+      }
+    ],
+    "open workbook \u201chello.xlsx\u201d and calculate the total of A2:A6 in A7.": [
+      {
+        "action": "open_workbook",
+        "path": ""
+      },
+      {
+        "action": "write_formula",
+        "cell": "A7",
+        "formula": "=SUM(A2:A6)"
+      }
+    ],
+    "open workbook \u201chello.xlsx\u201d and calculate the total of B2:B6 in B7.": [
+      {
+        "action": "open_workbook",
+        "path": ""
+      },
+      {
+        "action": "write_formula",
+        "cell": "B7",
+        "formula": "=SUM(B2:B6)"
+      }
+    ],
+    "open workbook \u201chello.xlsx\u201d and calculate the average of A2:A6 in A8 .": [
+      {
+        "action": "open_workbook",
+        "path": ""
+      },
+      {
+        "action": "write_formula",
+        "cell": "A8",
+        "formula": "=AVERAGE(A2:A6)"
+      }
+    ],
+    "open workbook \u201chello.xlsx\u201d and calculate the average of B2:B6 in B8.": [
+      {
+        "action": "open_workbook",
+        "path": ""
+      },
+      {
+        "action": "write_formula",
+        "cell": "B8",
+        "formula": "=AVERAGE(B2:B6)"
+      }
+    ],
+    "open workbook \u201chello.xlsx\u201d and set column A width to 15": [
+      {
+        "action": "open_workbook",
+        "path": ""
+      },
+      {
+        "action": "set_column_width",
+        "column": "A",
+        "width": 15
+      }
+    ],
+    "open workbook \u201chello.xlsx\u201d and set column range A:B width to 15": [
+      {
+        "action": "open_workbook",
+        "path": ""
+      },
+      {
+        "action": "set_column_width",
+        "column": "TO",
+        "width": 15
+      }
+    ],
+    "open workbook \u201chello.xlsx\u201d and insert a row at row 8": [
+      {
+        "action": "open_workbook",
+        "path": ""
+      },
+      {
+        "action": "insert_row",
+        "row": 8
+      }
+    ],
+    "open workbook \u201chello.xlsx\u201d and insert a row at row 7": [
+      {
+        "action": "open_workbook",
+        "path": ""
+      },
+      {
+        "action": "insert_row",
+        "row": 7
+      }
+    ],
+    "open workbook \u201chello.xlsx\u201d and insert a column at column A": [
+      {
+        "action": "open_workbook",
+        "path": ""
+      },
+      {
+        "action": "insert_column",
+        "column": "AT"
+      }
+    ],
+    "open workbook \u201chello.xlsx\u201d and write English_Marks_total in C8": [
+      {
+        "action": "open_workbook",
+        "path": ""
+      },
+      {
+        "action": "write_cell",
+        "cell": "C8",
+        "value": "english_marks_total"
+      }
+    ],
+    "open workbook \u201chello.xlsx\u201d and set column B width to 15": [
+      {
+        "action": "open_workbook",
+        "path": ""
+      },
+      {
+        "action": "set_column_width",
+        "column": "B",
+        "width": 15
+      }
+    ],
+    "open workbook \u201chello.xlsx\u201d and write Totals in C8": [
+      {
+        "action": "open_workbook",
+        "path": ""
+      },
+      {
+        "action": "write_cell",
+        "cell": "C8",
+        "value": "totals"
+      }
+    ],
+    "open workbook \u201chello.xlsx\u201d and write Averages in C9": [
+      {
+        "action": "open_workbook",
+        "path": ""
+      },
+      {
+        "action": "write_cell",
+        "cell": "C9",
+        "value": "averages"
+      }
     ]
   },
   "word": {
@@ -1311,6 +3268,138 @@
       },
       {
         "action": "save_document"
+      }
+    ],
+    "open document \"report.docx\" and write text \"This should be red\" and change text color to red and save document": [
+      {
+        "action": "open_document",
+        "path": "report.docx"
+      },
+      {
+        "action": "add_paragraph",
+        "text": "This should be red"
+      },
+      {
+        "action": "set_font_color",
+        "target": "selection",
+        "color": "FF0000"
+      },
+      {
+        "action": "save_document"
+      }
+    ],
+    "open document \"report.docx\" and replace \"red\" with \"blue\" and save document": [
+      {
+        "action": "open_document",
+        "path": "report.docx"
+      },
+      {
+        "action": "find_replace",
+        "find_text": "red",
+        "replace_text": "blue"
+      },
+      {
+        "action": "save_document"
+      }
+    ],
+    "open document \"report.docx\" and replace \"red\" with \"blue\" and save document and close word": [
+      {
+        "action": "open_document",
+        "path": "report.docx"
+      },
+      {
+        "action": "find_replace",
+        "find_text": "red",
+        "replace_text": "blue"
+      },
+      {
+        "action": "save_document"
+      },
+      {
+        "action": "close_document"
+      }
+    ],
+    "open document \"report.docx\" and delete all the text": [
+      {
+        "action": "open_document",
+        "path": "C:/report.docx"
+      },
+      {
+        "action": "find_replace",
+        "find_text": "",
+        "replace_text": ""
+      }
+    ],
+    "open document \"report.docx\" and change font colour to blue and save document": [
+      {
+        "action": "open_document",
+        "path": "report.docx"
+      },
+      {
+        "action": "set_font_name",
+        "target": "selection",
+        "name": "Colour To Blue"
+      },
+      {
+        "action": "save_document"
+      }
+    ],
+    "open document \"report.docx\" and change text color to blue and save document": [
+      {
+        "action": "open_document",
+        "path": "report.docx"
+      },
+      {
+        "action": "set_font_color",
+        "target": "selection",
+        "color": "0070C0"
+      },
+      {
+        "action": "save_document"
+      }
+    ],
+    "open document \"heading_test.docx\" and add numbered list \"one\", \"two\", \"three\" and save document": [
+      {
+        "action": "open_document",
+        "path": "heading_test.docx"
+      },
+      {
+        "action": "add_numbered_list",
+        "items": [
+          "one",
+          "two",
+          "three"
+        ]
+      },
+      {
+        "action": "save_document"
+      }
+    ],
+    "create a new document add heading level 1 with text \"Test Heading\" save as heading_test.docx": [
+      {
+        "action": "save_document_as",
+        "filename": "heading_test.docx"
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and set A14:D14 bold": [
+      {
+        "action": "set_bold",
+        "target": "A14:D14",
+        "bold": true
+      }
+    ],
+    "open workbook \"excel_demo.xlsx\" and and set A14:D14 bold": [
+      {
+        "action": "set_bold",
+        "target": "A14:D14",
+        "bold": true
+      }
+    ],
+    "open workbook \u201chello.xlsx\u201d and make A1:B1 bold": [
+      {
+        "action": "set_bold",
+        "target": "A1:B1",
+        "bold": true
       }
     ]
   },
